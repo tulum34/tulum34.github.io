@@ -22,31 +22,28 @@ Almost everything lives in **one file**.
 `index.html` is commented section by section (`<!-- ===== 01 · EXPERIENCE ===== -->`
 and so on), so you can find any block by scrolling to its heading.
 
-### Things to replace before publishing
+### The hero
 
-1. **`REPLACE-ME.github.io`** — the canonical link and the Open Graph / Twitter tags.
-   Six occurrences, all in `<head>`.
-2. **`PORTRAIT SLOT`** — the monogram plate in the hero. See *Adding your portrait*.
-3. **`link to be added`** — two placeholder slots in the Projects section. Each has a
-   commented example `<a>` right above it; delete the `<span>` and paste the link in.
-   They render as visibly dashed non-links, so nothing on the page is ever broken.
-4. **Phone number** — deliberately left off the public page to limit spam. A
-   commented-out `<li>` in the Contact section turns it on.
+The first screen is built to hold everything that matters without scrolling: the name,
+the role line, five headline points, the buttons and the three figures. If you add a
+sixth point or lengthen one past a single line, check a laptop-sized window
+(about 1280 × 700) to make sure the three figures are still visible.
 
-### Adding your portrait
+The chart beside it is `assets/img/volatility-surface.svg`, an implied-volatility surface
+drawn in the site's colours. To use a photo instead, see the `HERO FIGURE` comment in
+`index.html`.
 
-The hero currently shows a designed navy plate with your monogram. To use a photo:
+### Fonts
 
-1. Save it as `assets/img/portrait.jpg` — a **4:5 crop** (e.g. 900 × 1125) under ~250 KB.
-2. In `index.html`, find `HERO PORTRAIT` and replace the whole `<div class="portrait">…</div>`
-   with the single `<img class="portrait" …>` line shown in the comment just above it.
+One family throughout: Hanken Grotesk (SIL Open Font License), self-hosted in
+`assets/fonts/`. To change it, replace the two `.woff2` files and the two `@font-face`
+blocks at the top of `assets/css/styles.css`, then the `--font-display` / `--font-body`
+tokens just below.
 
-The frame, the rounded corners and the quote underneath all stay as they are — the
-`.portrait` class handles the crop and the radius, so nothing else changes.
+### Phone number
 
-### Changing the quote
-
-It sits directly under the portrait, inside `<figcaption class="hero__quote">`.
+Deliberately left off the public page to limit spam. A commented-out `<li>` in the
+Contact section turns it on. (The resume PDF does carry it.)
 
 ### Swapping the resume
 
@@ -157,7 +154,7 @@ Defined once as CSS custom properties at the top of `assets/css/styles.css`.
 | `--navy` | `#1b3a5c` | the single accent (11:1 on paper) |
 | `--rule` / `--rule-strong` | `#e5e0d5` / `#d3ccbd` | hairlines |
 
-**Type** — Fraunces (variable serif) for display, Inter for body, the system monospace
+**Type** — Hanken Grotesk (variable sans) for headings and body, the system monospace
 stack for metadata labels. Sizes are a fluid scale, `--step--1` through `--step-4`,
 using `clamp()` so nothing needs per-breakpoint overrides.
 
@@ -172,8 +169,8 @@ using `clamp()` so nothing needs per-breakpoint overrides.
 
 ## Fonts
 
-Fraunces and Inter are **self-hosted and subset** in `assets/fonts/` — about 138 KB for
-the five files, versus ~700 KB for the full families. No call to Google Fonts, so
+Hanken Grotesk is **self-hosted and subset** in `assets/fonts/` — about 54 KB for
+the two files. No call to Google Fonts, so
 nothing leaks to a third party and there is no render-blocking round trip.
 
 Each family has **two faces split by `unicode-range`**: a Latin file, and a
@@ -230,12 +227,9 @@ Checked with axe-core: 0 violations (WCAG 2.1 AA + best practice).
 └── assets/
     ├── css/styles.css          design tokens + all styles
     ├── js/main.js              nav, scroll spy, reveals
-    ├── fonts/                  Fraunces + Inter, subset
-    │   ├── fraunces-latin.woff2
-    │   ├── fraunces-latinext.woff2
-    │   ├── fraunces-italic.woff2
-    │   ├── inter-latin.woff2
-    │   └── inter-latinext.woff2
+    ├── fonts/                  Hanken Grotesk, subset
+    │   ├── hanken-grotesk-latin.woff2
+    │   └── hanken-grotesk-latinext.woff2
     ├── img/                    favicon.svg, favicon.png, og-image.png
     └── resume/Mehmet-Oguz-Tulum-Resume.pdf
 ```
